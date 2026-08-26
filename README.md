@@ -14,7 +14,7 @@ logo attached — no extra taps.
 | Name | Noe Ceballos |
 | Company | NevkaR |
 | Phone | (816) 469-4380 |
-| Website | https://nevkar-auto.vercel.app |
+| Website | https://nevkarauto.com |
 | Tagline | Buy it · Fix it · Tow it · Sell it |
 | Services | Used Cars, Mechanic Shop, 24/7 Towing, Body & Paint |
 | Area | Kansas City Metro (bilingual EN/ES — Se habla español) |
@@ -38,7 +38,7 @@ They strip cleanly the same way the `_template` optional blocks do. **Backfill t
 ## Brand
 
 `#F36A1B` (orange) / `#2F9FD8` (blue) — pulled directly from Supabase `company_profiles` /
-the live NevkaR site (`nevkar-auto.vercel.app`), not re-sampled.
+the live NevkaR site (`nevkarauto.com`), not re-sampled.
 
 **Divider ornament:** small checkered-flag icon (kept true black/white for recognizability,
 per the client's own "checkered-flag racing energy" brand identity — visible in the client's
