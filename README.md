@@ -11,13 +11,13 @@ logo attached — no extra taps.
 
 | Field | Value |
 |---|---|
-| Name | Noe Ceballos |
+| Name | Noé Ceballos |
 | Company | NevkaR |
-| Phone | (816) 469-4380 |
+| Phone | (816) 313-2116 |
 | Website | https://nevkarauto.com |
-| Tagline | Buy it · Fix it · Tow it · Sell it |
-| Services | Used Cars, Mechanic Shop, 24/7 Towing, Body & Paint |
-| Area | Kansas City Metro (bilingual EN/ES — Se habla español) |
+| Tagline | One call and we roll. |
+| Services | Flatbed Towing, Roadside Help, Cash for Junk Cars |
+| Area | Missouri side of Kansas City; 24 hours, Sunday to Friday (Se Habla Español) |
 
 ## Intentionally omitted (not fabricated)
 
@@ -32,7 +32,7 @@ They strip cleanly the same way the `_template` optional blocks do. **Backfill t
 | `index.html` | The card page. Orange→blue accents match the NevkaR brand. |
 | `contact.vcf` | vCard 3.0 with the logo embedded as `PHOTO`. **The NFC/QR target.** |
 | `qr-code.png` | On-page QR modal image (points at `contact.vcf`), rounded modules + centered logo disc. |
-| `logo.png` | Card logo, 640×640, transparent (from the client's circular mark). |
+| `logo.png` | Card logo, 640×640, transparent: the round "NevkaR Tow Service" logo (brand key `client/nevkar/logo-circle`, refreshed 2026-11-11). |
 | `manifest.json` | PWA manifest for "Add to Home Screen". |
 
 ## Brand

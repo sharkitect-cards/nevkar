@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Noe Ceballos &mdash; NevkaR</title>
-    <meta name="description" content="Noe Ceballos, NevkaR. Used cars, mechanic shop, 24/7 towing, junk cars, body &amp; paint - Kansas City Metro.">
+    <title>No&eacute; Ceballos &mdash; NevkaR</title>
+    <meta name="description" content="No&eacute; Ceballos, NevkaR. Flatbed towing, roadside help and cash for junk cars on the Missouri side of Kansas City. 24 hours a day, Sunday to Friday.">
 
     <!-- PWA / Home Screen support -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="My Card">
+    <meta name="application-name" content="My Card">
     <link rel="manifest" href="manifest.json">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#1A1A1A">
@@ -112,7 +113,6 @@
             font-size: 12px;
             color: var(--text-secondary);
             letter-spacing: 2px;
-            text-transform: uppercase;
             margin-bottom: 18px;
         }
 
@@ -206,8 +206,7 @@
             letter-spacing: 0.5px;
             cursor: pointer;
             background: var(--split);
-            color: #FFFFFF;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            color: #160B03;
             transition: all 0.2s ease;
             margin-bottom: 22px;
         }
@@ -219,7 +218,7 @@
         }
 
         .save-btn:active { transform: translateY(0); }
-        .save-btn svg { width: 19px; height: 19px; fill: #FFFFFF; }
+        .save-btn svg { width: 19px; height: 19px; fill: #160B03; }
 
         .qr-overlay {
             display: none;
@@ -293,7 +292,7 @@
             <img src="logo.png" alt="NevkaR">
         </div>
 
-        <div class="name">Noe Ceballos</div>
+        <div class="name">No&eacute; Ceballos</div>
         <div class="company">NevkaR</div>
 
         <div class="divider">
@@ -311,11 +310,11 @@
             </svg>
         </div>
 
-        <div class="tagline">Buy it &middot; Fix it &middot; Tow it &middot; Sell it</div>
+        <div class="tagline">One call and we roll.</div>
 
         <div class="bio">
-            Used Cars &bull; Mechanic Shop &bull; 24/7 Towing &bull; Body &amp; Paint<br>
-            <span class="area">Kansas City Metro &middot; Se habla espa&ntilde;ol</span>
+            Flatbed&nbsp;Towing &bull; Roadside&nbsp;Help &bull; Cash&nbsp;for&nbsp;Junk&nbsp;Cars<br>
+            <span class="area">24&nbsp;hours a&nbsp;day, Sunday&nbsp;to&nbsp;Friday<br>Kansas&nbsp;City,&nbsp;MO &middot; Se&nbsp;Habla&nbsp;Espa&ntilde;ol</span>
         </div>
 
         <div class="contact-links">
@@ -334,7 +333,7 @@
             Save My Contact
         </button>
 
-        <div class="footer">Powered by <a href="https://www.sharkitectdigital.com/digital-business-card?from=card" target="_blank" rel="noopener">Sharkitect</a></div>
+        <div class="footer">Digital card by <a href="https://www.sharkitectdigital.com/digital-business-card?from=card" target="_blank" rel="noopener">Sharkitect</a></div>
     </div>
 
     <div class="qr-overlay" id="qrOverlay" onclick="toggleQR()">
@@ -342,7 +341,7 @@
             <h3>SCAN TO SAVE</h3>
             <p>Point your camera at the code</p>
             <div class="qr-frame">
-                <img src="qr-code.png" alt="Scan to save Noe Ceballos's contact">
+                <img src="qr-code.png" alt="Scan to save No&eacute; Ceballos's contact">
             </div>
             <button class="qr-close" onclick="toggleQR()">Close</button>
         </div>
