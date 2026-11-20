@@ -13,7 +13,7 @@ logo attached — no extra taps.
 |---|---|
 | Name | Noé Ceballos |
 | Company | NevkaR |
-| Phone | (816) 313-2116 |
+| Phone | (816) 469-4380 |
 | Website | https://nevkarauto.com |
 | Tagline | One call and we roll. |
 | Services | Flatbed Towing, Roadside Help, Cash for Junk Cars |
