@@ -158,7 +158,7 @@
   .grp{border:0;margin-top:16px}
   .grp legend{font:600 15px 'Clash Display','General Sans',sans-serif;letter-spacing:.2px;margin-bottom:8px}
   .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-  .seg label,.pill,.state label,.checks label{cursor:pointer}
+  .seg label,.pill,.checks label{cursor:pointer}
   .seg label{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:6px;border-radius:12px;
     background:var(--card);border:1.5px solid var(--line);font-size:13.5px;font-weight:600;line-height:1.2}
   .seg input,.pill input{position:absolute;opacity:0;pointer-events:none}
@@ -170,12 +170,12 @@
   .fld input:focus{outline:3px solid rgba(126,207,240,.35);border-color:var(--bl2)}
   .fld input::placeholder{color:#64707f}
   .fld-note{display:block;font-size:12.5px;color:var(--mut);margin-top:6px}
+  .sh-sub.sub-warn{background:rgba(47,159,216,.12);border:1px solid rgba(126,207,240,.4);border-radius:14px;padding:10px 12px;color:var(--txt)}
+  .sh-sub a{color:var(--bl2);font-weight:600;white-space:nowrap}
   .gps-msg{font-size:13.5px;color:var(--bl2);margin-top:8px;min-height:0}
   .gps-msg:empty{display:none}
   .gps-msg.err{color:#ffb3a1}
-  .state{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mut)}
-  .state label{display:flex;align-items:center;gap:6px;color:var(--txt);font-weight:600;min-height:40px}
-  .state input,.checks input{width:20px;height:20px;accent-color:var(--or)}
+  .checks input{width:20px;height:20px;accent-color:var(--or)}
   .pills{display:flex;flex-wrap:wrap;gap:7px}
   .pill{position:relative;display:flex;align-items:center;min-height:42px;padding:8px 13px;border-radius:999px;background:var(--card);
     border:1.5px solid var(--line);font-size:14px;font-weight:600}
@@ -188,10 +188,7 @@
   .sh form > .btn{margin-top:20px}
   .fine{font-size:12.5px;color:var(--mut);margin-top:12px}
   .fine a{color:var(--bl2);font-weight:600}
-  .handoff{margin-top:12px;background:rgba(47,159,216,.12);border:1px solid rgba(126,207,240,.4);border-radius:16px;padding:14px}
-  .handoff b{display:block;font:600 18px 'Clash Display','General Sans',sans-serif}
-  .handoff p{color:var(--mut);font-size:14.5px;margin:4px 0 12px}
-  .ho-note{display:block;font-size:12.5px;color:var(--mut);margin-top:10px}
+  .cf-turnstile{margin:4px 0 12px}.cf-turnstile:empty{display:none}
   .done{text-align:center;padding:26px 6px 10px}
   .done .ok{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:rgba(243,106,27,.18);color:var(--or2)}
   .done .ok .ico{width:34px;height:34px;stroke-width:2.4}

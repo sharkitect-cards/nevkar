@@ -158,7 +158,7 @@
   .grp{border:0;margin-top:16px}
   .grp legend{font:600 15px 'Clash Display','General Sans',sans-serif;letter-spacing:.2px;margin-bottom:8px}
   .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-  .seg label,.pill,.state label,.checks label{cursor:pointer}
+  .seg label,.pill,.checks label{cursor:pointer}
   .seg label{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:6px;border-radius:12px;
     background:var(--card);border:1.5px solid var(--line);font-size:13.5px;font-weight:600;line-height:1.2}
   .seg input,.pill input{position:absolute;opacity:0;pointer-events:none}
@@ -170,12 +170,12 @@
   .fld input:focus{outline:3px solid rgba(126,207,240,.35);border-color:var(--bl2)}
   .fld input::placeholder{color:#64707f}
   .fld-note{display:block;font-size:12.5px;color:var(--mut);margin-top:6px}
+  .sh-sub.sub-warn{background:rgba(47,159,216,.12);border:1px solid rgba(126,207,240,.4);border-radius:14px;padding:10px 12px;color:var(--txt)}
+  .sh-sub a{color:var(--bl2);font-weight:600;white-space:nowrap}
   .gps-msg{font-size:13.5px;color:var(--bl2);margin-top:8px;min-height:0}
   .gps-msg:empty{display:none}
   .gps-msg.err{color:#ffb3a1}
-  .state{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mut)}
-  .state label{display:flex;align-items:center;gap:6px;color:var(--txt);font-weight:600;min-height:40px}
-  .state input,.checks input{width:20px;height:20px;accent-color:var(--or)}
+  .checks input{width:20px;height:20px;accent-color:var(--or)}
   .pills{display:flex;flex-wrap:wrap;gap:7px}
   .pill{position:relative;display:flex;align-items:center;min-height:42px;padding:8px 13px;border-radius:999px;background:var(--card);
     border:1.5px solid var(--line);font-size:14px;font-weight:600}
@@ -188,10 +188,7 @@
   .sh form > .btn{margin-top:20px}
   .fine{font-size:12.5px;color:var(--mut);margin-top:12px}
   .fine a{color:var(--bl2);font-weight:600}
-  .handoff{margin-top:12px;background:rgba(47,159,216,.12);border:1px solid rgba(126,207,240,.4);border-radius:16px;padding:14px}
-  .handoff b{display:block;font:600 18px 'Clash Display','General Sans',sans-serif}
-  .handoff p{color:var(--mut);font-size:14.5px;margin:4px 0 12px}
-  .ho-note{display:block;font-size:12.5px;color:var(--mut);margin-top:10px}
+  .cf-turnstile{margin:4px 0 12px}.cf-turnstile:empty{display:none}
   .done{text-align:center;padding:26px 6px 10px}
   .done .ok{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:rgba(243,106,27,.18);color:var(--or2)}
   .done .ok .ico{width:34px;height:34px;stroke-width:2.4}
@@ -317,11 +314,6 @@
       <span class="sh-r"><a class="sh-call" href="tel:+18164694380"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span data-en="Call" data-es="Llamar">Call</span></a><button type="button" class="x" onclick="closeReq()" aria-label="Close">&times;</button></span></div>
     <form id="reqForm" novalidate>
       <p class="sh-sub" id="reqSub" data-en="Noé gets your request and location, then calls you to confirm the price and arrival time." data-es="Noé recibe tu solicitud y tu ubicación, y te llama para confirmar el precio y la hora de llegada.">Noé gets your request and location, then calls you to confirm the price and arrival time.</p>
-      <div class="handoff" id="handoff" hidden>
-        <b id="hoH"></b><p id="hoP"></p>
-        <a class="btn btn-dark" href="tel:+19137108929"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span data-en="Call Midtown <span class=&quot;nw&quot;>(913) 710-8929</span>" data-es="Llamar a Midtown <span class=&quot;nw&quot;>(913) 710-8929</span>">Call Midtown <span class="nw">(913) 710-8929</span></span></a>
-        <small class="ho-note" data-en="Or send your details below and Midtown Service will call you." data-es="O manda tus datos abajo y Midtown Service te llama.">Or send your details below and Midtown Service will call you.</small>
-      </div>
       <fieldset class="grp"><legend><span data-en="1. How soon?" data-es="1. ¿Para cuándo?">1. How soon?</span></legend>
         <div class="seg">
           <label><input type="radio" name="urgency" value="now" checked><span data-en="Right now, I'm stuck" data-es="Ahorita, no me puedo mover">Right now, I'm stuck</span></label>
@@ -334,9 +326,6 @@
         <button type="button" class="btn btn-gps" id="gpsBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg><span data-en="Use my location" data-es="Usar mi ubicación">Use my location</span></button>
         <div class="gps-msg" id="gpsMsg" role="status" aria-live="polite"></div>
         <label class="fld"><span data-en="Address or landmark" data-es="Dirección o punto de referencia">Address or landmark</span><input name="pickup" id="pickup" autocomplete="street-address" required></label>
-        <div class="state"><span data-en="The car is in:" data-es="El carro está en:">The car is in:</span>
-          <label><input type="radio" name="state" value="MO" checked><span data-en="Missouri" data-es="Misuri">Missouri</span></label>
-          <label><input type="radio" name="state" value="KS">Kansas</label></div>
       </fieldset>
       <fieldset class="grp"><legend><span data-en="3. What happened?" data-es="3. ¿Qué pasó?">3. What happened?</span></legend>
         <div class="pills"><label class="pill"><input type="radio" name="situation" value="wont-start" checked><span data-en="Won't start" data-es="No arranca">Won't start</span></label><label class="pill"><input type="radio" name="situation" value="flat"><span data-en="Flat tire" data-es="Llanta ponchada">Flat tire</span></label><label class="pill"><input type="radio" name="situation" value="accident"><span data-en="Accident / wrecked" data-es="Accidente / chocado">Accident / wrecked</span></label><label class="pill"><input type="radio" name="situation" value="ditch"><span data-en="In a ditch / off the road" data-es="En una zanja / fuera del camino">In a ditch / off the road</span></label><label class="pill"><input type="radio" name="situation" value="blocked"><span data-en="Blocked in / parking garage" data-es="Atorado / en estacionamiento">Blocked in / parking garage</span></label><label class="pill"><input type="radio" name="situation" value="move"><span data-en="Just needs moving" data-es="Solo hay que moverlo">Just needs moving</span></label><label class="pill"><input type="radio" name="situation" value="other"><span data-en="Other" data-es="Otro">Other</span></label></div>
@@ -355,6 +344,7 @@
         </div>
         <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       </fieldset>
+      <div class="cf-turnstile" id="tsBox" data-sitekey="0x4AAAAAAG4Zc6A6HclowDxq"></div>
       <button class="btn btn-main" type="submit" id="sendBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span id="sendTxt"><span id="sendLbl" data-en="Send my request" data-es="Mandar mi solicitud">Send my request</span></span></button>
       <p class="fine"><span data-en="In danger? Call 911 first. We use your location only to find your car." data-es="¿Estás en peligro? Llama primero al 911. Usamos tu ubicación solo para encontrar tu carro.">In danger? Call 911 first. We use your location only to find your car.</span>
         <a id="privLink2" href="https://nevkarauto.com/privacy/" target="_blank" rel="noopener"><span data-en="Privacy" data-es="Privacidad">Privacy</span></a></p>
@@ -380,55 +370,75 @@
     <p class="steps-inapp"><span data-en="You opened this inside another app. Tap <b>&bull;&bull;&bull;</b> and choose <b>Open in browser</b> (Safari or Chrome), then add it from there." data-es="Abriste esto dentro de otra app. Toca <b>&bull;&bull;&bull;</b> y escoge <b>Abrir en el navegador</b> (Safari o Chrome), y agrégala desde ahí.">You opened this inside another app. Tap <b>&bull;&bull;&bull;</b> and choose <b>Open in browser</b> (Safari or Chrome), then add it from there.</span></p>
     <button class="cl wide" type="button" onclick="closeApp()"><span data-en="Got it" data-es="Entendido">Got it</span></button>
   </div>
-</div><script>
+</div><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<script>
 (function(){
   "use strict";
-  var FORMS = "https://sharkitect-solutions.app.n8n.cloud/webhook/nevkar-forms-9d4c81f7b2a6e5", KS = "https://sharkitect-solutions.app.n8n.cloud/webhook/nevkar-ks-handoff-7c2e91b4d05a3f", TEL = "+18164694380", PHONE = "(816) 469-4380", MID_TEL = "+19137108929", MID_PHONE = "(913) 710-8929";
+  var FORMS = "https://sharkitect-solutions.app.n8n.cloud/webhook/nevkar-forms-9d4c81f7b2a6e5", TEL = "+18164694380", PHONE = "(816) 469-4380", MID_TEL = "+19137108929", MID_PHONE = "(913) 710-8929";
   var $ = function(id){ return document.getElementById(id); };
   var T = function(en, es){ return LANG === "es" ? es : en; };
   var form = $("reqForm"), sheet = $("reqSheet"), coords = null, lastFocus = null;
 
   /* ---------- open / close ---------- */
-  window.openReq = function(){ lastFocus = document.activeElement; sheet.classList.add("on"); document.body.style.overflow = "hidden"; checkHandoff(); };
+  window.openReq = function(){ lastFocus = document.activeElement; sheet.classList.add("on"); document.body.style.overflow = "hidden"; tsMount(); updateSub(); };
   window.closeReq = function(){ sheet.classList.remove("on"); document.body.style.overflow = ""; if (lastFocus && lastFocus.focus) lastFocus.focus(); };
   window.closeApp = function(){ $("appSheet").classList.remove("on"); document.body.style.overflow = ""; };
   if (/[?&]request\b/.test(location.search)) setTimeout(openReq, 300);
 
-  /* ---------- Saturday (Kansas City time) and Kansas go to Midtown Service, as on the website ---------- */
-  function kcDay(d){ try { return new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", weekday: "short" }).format(d || new Date()); } catch(e) { return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][(d || new Date()).getDay()]; } }
   function val(n){ var el = form.elements[n]; return el ? (el.value || "").trim() : ""; }
   function radio(n){ var r = form.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ""; }
-  function why(){
-    if (radio("state") === "KS") return "kansas";
-    if (ksDrop(val("dropoff"))) return "kansas-drop";
-    var u = radio("urgency");
-    if (u === "sched") { var s = val("scheduledFor"); if (s) { var p = s.split(/[-T:]/); var d = new Date(+p[0], +p[1]-1, +p[2], 12); if (d.getDay() === 6) return "saturday"; } return ""; }
-    return kcDay() === "Sat" ? "saturday" : "";
-  }
-  /* a drop-off in Kansas also goes to Midtown (brand doc 5.3 rule 4). "Kansas City" alone is Missouri. */
-  // Only names that are Kansas-only; names shared with Missouri streets (Fairway, Lawrence...) need ", KS" or "Kansas".
-  function ksDrop(s){ return !!s && (/\bKS\b/.test(s) || /,\s*Kan\.?\b|\bKCK\b|\bKansas\b(?!\s*(City|Ave|Avenue|St|Street|Rd|Road|Blvd|Dr|Ln|Ct|Pl|Ter)\b)|Kansas City,?\s*(KS|Kansas)\b/i.test(s)
-    || /\b(Overland Park|Olathe|Lenexa|Leawood|Prairie Village|Bonner Springs|Topeka|Roeland Park|Shawnee Mission)\b/i.test(s)); }
-  function checkHandoff(){
-    var w = why(), ho = $("handoff");
-    ho.hidden = !w;
-    if (w === "saturday") { $("hoH").textContent = T("We're closed on Saturdays.", "Los sábados cerramos.");
-      $("hoP").textContent = T("Our partner Midtown Service takes Saturday tows. Call them directly, or send your details and they'll call you.", "Nuestro socio Midtown Service atiende las grúas en sábado. Llámales directo o mándales tus datos y ellos te llaman."); }
-    if (w === "kansas-drop") { $("hoH").textContent = T("That drop-off is in Kansas.", "La entrega es en Kansas.");
-      $("hoP").textContent = T("Midtown Service handles tows in Kansas. Call them directly, or send your details and they'll call you.", "Midtown Service atiende las grúas en Kansas. Llámales directo o mándales tus datos y ellos te llaman."); }
-    if (w === "kansas") { $("hoH").textContent = T("Kansas is covered by our partner.", "En Kansas te atiende nuestro socio.");
-      $("hoP").textContent = T("Midtown Service handles tows in Kansas. Call them directly, or send your details and they'll call you.", "Midtown Service atiende las grúas en Kansas. Llámales directo o mándales tus datos y ellos te llaman."); }
-    $("sendLbl").textContent = w ? T("Send to Midtown", "Mandar a Midtown") : T("Send my request", "Mandar mi solicitud");
-    $("reqSub").hidden = !!w;
-    /* on a hand-off the header Call would ring Noé, who is not taking it: the Midtown button is right there */
-    var hc = sheet.querySelector(".sh-call"); if (hc) hc.hidden = !!w;
-  }
-  window.onLang = function(){ if (sheet.classList.contains("on")) checkHandoff(); };
   form.addEventListener("change", function(e){
     if (e.target.name === "urgency") $("schedField").hidden = e.target.value !== "sched";
-    if (/^(urgency|state|scheduledFor|dropoff)$/.test(e.target.name)) checkHandoff();
   });
-  form.elements.dropoff.addEventListener("input", checkHandoff);
+
+  /* ---------- every request goes to Noé, Saturday and Kansas included (CEO 2026-12-19, brain 1924ba6f).
+     He may pass on what he doesn't take, so on a Saturday or a Kansas tow the "sent" screen says so and
+     gives Midtown's number. ---------- */
+  function kcDay(d){ try { return new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", weekday: "short" }).format(d || new Date()); } catch(e) { return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][(d || new Date()).getDay()]; } }
+  // Only names that are Kansas-only; names shared with Missouri streets (Fairway, Lawrence...) need ", KS" or "Kansas".
+  function ksText(s){ return !!s && (/\bKS\b/.test(s) || /,\s*Kan\.?\b|\bKCK\b|\bKansas\b(?!\s*(City|Ave|Avenue|St|Street|Rd|Road|Blvd|Dr|Ln|Ct|Pl|Ter)\b)|Kansas City,?\s*(KS|Kansas)\b/i.test(s)
+    || /\b(Overland Park|Olathe|Lenexa|Leawood|Prairie Village|Bonner Springs|Topeka|Roeland Park|Shawnee Mission)\b/i.test(s)); }
+  function towCase(u){
+    var sat = false;
+    if (u === "sched") { var s = val("scheduledFor"); if (s) { var p = s.split(/[-T:]/); sat = new Date(+p[0], +p[1]-1, +p[2], 12).getDay() === 6; } }
+    else sat = kcDay() === "Sat";
+    if (ksText(val("pickup")) || ksText(val("dropoff"))) return "ks";  // Kansas first: never ours, whatever the day
+    return sat ? "sat" : "";
+  }
+  var SUB = {
+    "": ["Noé gets your request and location, then calls you to confirm the price and arrival time.", "Noé recibe tu solicitud y tu ubicación, y te llama para confirmar el precio y la hora de llegada."],
+    sat: ["We're closed on Saturdays. Our partner, Midtown Service, takes Saturday tows and sets its own price. Call them now: {mid}. If you send your request, Noé may pass it to them.", "Los sábados cerramos. Nuestro socio, Midtown Service, se encarga de los servicios de grúa en sábado y pone su propio precio. Llámales ya: {mid}. Si mandas tu solicitud, Noé se la puede pasar."],
+    ks: ["Our partner, Midtown Service, takes Kansas tows and sets its own price. Call them now: {mid}. If you send your request, Noé may pass it to them.", "Nuestro socio, Midtown Service, se encarga de los servicios de grúa en Kansas y pone su propio precio. Llámales ya: {mid}. Si mandas tu solicitud, Noé se la puede pasar."]
+  };
+  function updateSub(){
+    var c = towCase(radio("urgency")), el = $("reqSub"), txt = SUB[c][LANG === "es" ? 1 : 0];
+    el.innerHTML = c ? txt.replace(/&/g, "&amp;").replace("{mid}", '<a href="tel:' + MID_TEL + '">' + MID_PHONE + "</a>") : txt;
+    el.classList.toggle("sub-warn", !!c);
+  }
+  window.onLang = function(){ if (sheet.classList.contains("on")) updateSub(); };
+  form.addEventListener("change", updateSub);
+  form.elements.pickup.addEventListener("input", updateSub);
+  form.elements.dropoff.addEventListener("input", updateSub);
+
+  /* ---------- Cloudflare Turnstile (CEO 2026-12-19): the intake refuses a send without a fresh token,
+     so a script can't ring Noé's phone. Drawn when the sheet opens; if Cloudflare can't load, the send
+     fails and the toast dials Noé. ---------- */
+  var tsBox = $("tsBox");
+  function tsMount(tries){
+    if (!tsBox || tsBox.getAttribute("data-on")) return;
+    if (!window.turnstile) { if ((tries || 0) < 60) setTimeout(function(){ tsMount((tries || 0) + 1); }, 300); return; }
+    tsBox.setAttribute("data-on", "1");
+    try { window.turnstile.render(tsBox, { sitekey: tsBox.getAttribute("data-sitekey"), appearance: "interaction-only", size: "flexible", language: LANG }); } catch(e) {}
+  }
+  function tsToken(){
+    tsMount();
+    return new Promise(function(res){
+      var n = 0;
+      (function poll(){ var i = tsBox && tsBox.querySelector('[name="cf-turnstile-response"]'), v = i ? i.value : "";
+        if (v || n++ >= 40) return res(v || ""); setTimeout(poll, 250); })();
+    });
+  }
+  function tsReset(){ try { if (tsBox && window.turnstile && tsBox.getAttribute("data-on")) window.turnstile.reset(tsBox); } catch(e) {} }
 
   /* ---------- GPS: the exact pin goes to Noé; the address is a best guess he can read ---------- */
   var gpsBtn = $("gpsBtn"), gpsMsg = $("gpsMsg"), pick = $("pickup");
@@ -448,8 +458,6 @@
         pick.value = (street ? (coords.acc > 60 ? T("Near ", "Cerca de ") : "") + street : T("My current location", "Mi ubicación actual")) + (city ? ", " + city : "") + (st ? ", " + st : "");
         var ft = Math.round(coords.acc * 3.28084);
         say(T("Got it. Your exact pin goes with the request", "Listo. Tu ubicación exacta va con la solicitud") + (ft ? " (±" + ft + " ft)" : "") + ". " + T("Check the address and fix it if needed.", "Revisa la dirección y corrígela si hace falta."));
-        if (st === "KS" || st === "MO") { var r = form.querySelector('input[name="state"][value="' + st + '"]'); if (r) r.checked = true; }
-        checkHandoff();
       });
     }, function(err){
       gpsBtn.disabled = false;
@@ -471,35 +479,34 @@
     if (!need("pickup", "Tell us where the car is, or tap Use my location.", "Dinos dónde está el carro, o toca Usar mi ubicación.")) return;
     if (!need("name", "Tell us your name.", "Dinos tu nombre.")) return;
     if (!need("phone", "We need a number to call you back.", "Necesitamos un número para llamarte.")) return;
-    var u = radio("urgency"), w = why(), btn = $("sendBtn"), label = $("sendLbl").textContent;
+    var u = radio("urgency"), btn = $("sendBtn"), label = $("sendLbl").textContent;
     var sitEl = form.querySelector('input[name="situation"]:checked');
     var common = { lang: LANG, website: val("website"), name: val("name"), phone: val("phone"), pickup: val("pickup"),
       dropoff: val("dropoff"), vehicle: val("vehicle"), situation: sitEl ? sitEl.value : "other",
       pickupLat: coords ? coords.lat : undefined, pickupLon: coords ? coords.lon : undefined, pickupAcc: coords ? coords.acc : undefined };
-    var URG = { now: "Right now, stuck", today: "Later today", sched: "Scheduled: " + val("scheduledFor") };
-    var payload, url;
-    if (w) { url = KS; payload = Object.assign(common, { form: "tow-ks", why: w === "saturday" ? "saturday" : "kansas",
-        reason: w === "saturday" ? "Saturday: NevkaR is closed" : (w === "kansas-drop" ? "drop-off is in Kansas (card app)" : "visitor chose Kansas (card app)"),
-        notes: "From the NevkaR card app. Urgency: " + URG[u] + (form.elements.wontRoll.checked ? ". Won't roll" : "") + (form.elements.noKeys.checked ? ". No keys" : ""),
-        vehicleType: "car" }); }
-    else { url = FORMS; payload = Object.assign(common, { form: "tow", source: "card", urgency: u,
+    var payload = Object.assign(common, { form: "tow", source: "card", urgency: u,
         vehicleType: "car", wontRoll: form.elements.wontRoll.checked, noKeys: form.elements.noKeys.checked,
-        when: u === "sched" ? "sched" : "now", scheduledFor: u === "sched" ? val("scheduledFor") : "" }); }
+        when: u === "sched" ? "sched" : "now", scheduledFor: u === "sched" ? val("scheduledFor") : "" });
     btn.disabled = true; $("sendLbl").textContent = T("Sending…", "Enviando…");
-    post(url, payload).then(function(r){
-      btn.disabled = false; $("sendLbl").textContent = label;
+    tsToken().then(function(tok){ payload["cf-turnstile-response"] = tok; return post(FORMS, payload); }).then(function(r){
+      btn.disabled = false; $("sendLbl").textContent = label; tsReset();
       var d = $("done");
       if (r && r.ok) {
         form.hidden = true;
-        d.innerHTML = '<div class="ok"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4.5 12.5 9.5 17.5 19.5 6.5\"/></svg></div>' + (w
-          ? "<h3>" + T("Sent to Midtown Service.", "Se lo mandamos a Midtown Service.") + "</h3><p>" + T("They'll call you. In a hurry? Call them now: ", "Ellos te llaman. ¿Tienes prisa? Llámales ya: ") + '<a href="tel:' + MID_TEL + '">' + MID_PHONE + "</a></p>"
-          : "<h3>" + T("Got it! Your request is in.", "¡Listo! Ya recibimos tu solicitud.") + "</h3><p>" + T("Noé will call you to confirm the price and arrival time.", "Noé te va a llamar para confirmar el precio y la hora de llegada.") + "</p><p>" + T("Didn't hear from us? Call ", "¿Todavía no te llamamos? Márcanos al ") + '<a href="tel:' + TEL + '">' + PHONE + "</a></p>")
+        var tc = towCase(u), mid = '<a href="tel:' + MID_TEL + '">' + MID_PHONE + "</a>";
+        d.innerHTML = '<div class="ok"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4.5 12.5 9.5 17.5 19.5 6.5\"/></svg></div>' + "<h3>" + T("Got it! Your request is in.", "¡Listo! Ya recibimos tu solicitud.") + "</h3>" + (tc === "sat"
+          ? "<p>" + T("We're closed on Saturdays. Our partner, Midtown Service, takes Saturday tows and sets its own price. Call them now: {mid}. Noé will also see your request and may pass it to them.", "Los sábados cerramos. Nuestro socio, Midtown Service, se encarga de los servicios de grúa en sábado y pone su propio precio. Llámales ya: {mid}. Noé también va a ver tu solicitud y se la puede pasar.").replace("{mid}", mid) + "</p>"
+          : tc === "ks"
+          ? "<p>" + T("Our partner, Midtown Service, takes Kansas tows and sets its own price. Call them now: {mid}. Noé will also see your request and may pass it to them.", "Nuestro socio, Midtown Service, se encarga de los servicios de grúa en Kansas y pone su propio precio. Llámales ya: {mid}. Noé también va a ver tu solicitud y se la puede pasar.").replace("{mid}", mid) + "</p>"
+          : "<p>" + T("Noé will call you to confirm the price and arrival time.", "Noé te va a llamar para confirmar el precio y la hora de llegada.") + "</p><p>" + T("Didn't hear from us? Call ", "¿Todavía no te llamamos? Márcanos al ") + '<a href="tel:' + TEL + '">' + PHONE + "</a></p>")
           + '<button class="btn btn-dark" type="button" onclick="closeReq()">' + T("Close", "Cerrar") + "</button>";
         d.hidden = false; d.scrollIntoView({ block: "nearest" });
       } else {
-        toast(w ? T("Couldn't send. Please call Midtown Service: ", "No se pudo enviar. Llama a Midtown Service: ") + MID_PHONE
-                : T("Couldn't send. Please call us: ", "No se pudo enviar. Llámanos al ") + PHONE);
-        setTimeout(function(){ location.href = "tel:" + (w ? MID_TEL : TEL); }, 1200);
+        var fc = towCase(u);
+        toast(fc === "sat" ? T("Couldn't send. We're closed on Saturdays. Calling our partner, Midtown Service: ", "No se pudo enviar. Los sábados cerramos. Llamando a nuestro socio, Midtown Service: ") + MID_PHONE
+          : fc === "ks" ? T("Couldn't send. Our partner takes Kansas tows. Calling Midtown Service: ", "No se pudo enviar. Nuestro socio se encarga de los servicios de grúa en Kansas. Llamando a Midtown Service: ") + MID_PHONE
+          : T("Couldn't send. Please call us: ", "No se pudo enviar. Llámanos al ") + PHONE);
+        setTimeout(function(){ location.href = "tel:" + (fc ? MID_TEL : TEL); }, 1200);
       }
     });
   });
