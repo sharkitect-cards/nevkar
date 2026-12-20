@@ -542,8 +542,8 @@
   /* ---------- count saves (CEO 2026-12-20): n8n "NevkaR - App Saves to Airtable" haHoG59yl8Edylji -> Noe's
      Airtable "App Saves". Sends only the event, where the visit came from, the page and the language:
      never a name or phone. Opens are sent at most once a day per phone. */
-  /* OFF until the privacy page discloses the app's notes (blind check bc-20261220-20f836 stopped 2026-12-20). */
-  var COUNT_SAVES = false;
+  /* ON: the privacy page discloses the count and the app's notes (blind check bc-20261220-16a837; CEO 39d1952d). */
+  var COUNT_SAVES = true;
   if (COUNT_SAVES) {
   var SAVES = "https://sharkitect-solutions.app.n8n.cloud/webhook/nevkar-app-saves-7c3e91a4d2";
   var store = function(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e) { return null; } };
