@@ -1,356 +1,313 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>No&eacute; Ceballos &mdash; NevkaR</title>
-    <meta name="description" content="No&eacute; Ceballos, NevkaR. Flatbed towing, roadside help and cash for junk cars on the Missouri side of Kansas City. 24 hours a day, Sunday to Friday.">
-
-    <!-- PWA / Home Screen support -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="My Card">
-    <meta name="application-name" content="My Card">
-    <link rel="manifest" href="manifest.json">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#1A1A1A">
-    <link rel="apple-touch-icon" href="logo.png">
-    <link rel="icon" href="logo.png">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        :root {
-            /* Brand colors live on the button + the QR only. The card stays clean. */
-            --heat: #F36A1B;
-            --heat-rgb: 243, 106, 27;
-            --cool: #2F9FD8;
-            --cool-rgb: 47, 159, 216;
-            --split: linear-gradient(100deg, var(--heat) 0%, var(--cool) 100%);
-
-            --bg: #1A1A1A;
-            --text-primary: #FFFFFF;
-            --text-secondary: #C7CCD4;
-            --text-muted: #808285;
-            --hairline: rgba(255, 255, 255, 0.10);
-        }
-
-        body {
-            font-family: 'Montserrat', Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--text-primary);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
-            background-size: 40px 40px;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .card {
-            position: relative;
-            z-index: 1;
-            max-width: 420px;
-            width: 100%;
-            background: linear-gradient(180deg, #232323 0%, var(--bg) 100%);
-            border: 1px solid var(--hairline);
-            border-radius: 16px;
-            padding: 40px 32px;
-            text-align: center;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-        }
-
-        /* One restrained brand cue on the top edge */
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 50%;
-            transform: translateX(-50%);
-            width: 58%;
-            height: 2px;
-            background: var(--split);
-            border-radius: 2px;
-        }
-
-        .logo {
-            width: 150px;
-            height: 150px;
-            margin: 0 auto 22px;
-            border-radius: 50%;
-            overflow: hidden;
-        }
-
-        .logo img { width: 100%; height: 100%; object-fit: contain; }
-
-        .name {
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 700;
-            font-size: 21px;
-            color: var(--text-primary);
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-
-        .company {
-            font-weight: 500;
-            font-size: 12px;
-            color: var(--text-secondary);
-            letter-spacing: 2px;
-            margin-bottom: 18px;
-        }
-
-        /* Hairline rule with a small checkered-flag ornament at center */
-        .divider {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin: 0 auto 18px;
-            width: 190px;
-        }
-        .divider::before, .divider::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--hairline);
-        }
-        .flag {
-            width: 20px;
-            height: 20px;
-            flex-shrink: 0;
-            filter: drop-shadow(0 0 5px rgba(var(--heat-rgb), 0.45));
-        }
-
-        .tagline {
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 500;
-            font-size: 12px;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            color: var(--text-primary);
-            margin-bottom: 14px;
-        }
-
-        .bio {
-            font-size: 13.5px;
-            line-height: 1.65;
-            color: var(--text-secondary);
-            font-weight: 300;
-            margin-bottom: 26px;
-            padding: 0 6px;
-        }
-
-        .bio .area { color: var(--text-muted); font-size: 12.5px; }
-
-        .contact-links {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-bottom: 22px;
-        }
-
-        /* Neutral rows - clean, no per-row color */
-        .contact-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--hairline);
-            border-radius: 8px;
-            color: var(--text-primary);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 400;
-            transition: all 0.2s ease;
-        }
-
-        .contact-link:hover {
-            background: rgba(255, 255, 255, 0.07);
-            border-color: rgba(255, 255, 255, 0.22);
-        }
-
-        .contact-link svg { width: 18px; height: 18px; flex-shrink: 0; fill: var(--text-secondary); }
-        .contact-link span { color: var(--text-secondary); }
-
-        /* SINGLE action: show the QR. No direct .vcf link - standing card standard. */
-        .save-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            width: 100%;
-            padding: 16px 24px;
-            border: none;
-            border-radius: 10px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 15px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            background: var(--split);
-            color: #160B03;
-            transition: all 0.2s ease;
-            margin-bottom: 22px;
-        }
-
-        .save-btn:hover {
-            filter: brightness(1.08);
-            transform: translateY(-1px);
-            box-shadow: 0 6px 24px rgba(var(--heat-rgb), 0.20), 0 6px 24px rgba(var(--cool-rgb), 0.20);
-        }
-
-        .save-btn:active { transform: translateY(0); }
-        .save-btn svg { width: 19px; height: 19px; fill: #160B03; }
-
-        .qr-overlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.9);
-            z-index: 100;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .qr-overlay.active { display: flex; }
-
-        .qr-modal {
-            background: #202020;
-            border: 1px solid var(--hairline);
-            border-radius: 18px;
-            padding: 28px;
-            text-align: center;
-            max-width: 340px;
-            width: 100%;
-        }
-
-        .qr-modal h3 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 13px;
-            letter-spacing: 2px;
-            margin-bottom: 6px;
-            color: var(--text-primary);
-        }
-
-        .qr-modal p { font-size: 12px; color: var(--text-muted); margin-bottom: 18px; }
-
-        .qr-frame {
-            background: #FFFFFF;
-            border-radius: 14px;
-            padding: 10px;
-            margin: 0 auto 18px;
-            width: 250px;
-        }
-        .qr-frame img { width: 100%; height: auto; display: block; }
-
-        .qr-close {
-            background: none;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            color: var(--text-secondary);
-            padding: 10px 26px;
-            border-radius: 8px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 13px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .qr-close:hover { border-color: rgba(255, 255, 255, 0.4); color: var(--text-primary); }
-
-        .footer { font-size: 11px; color: var(--text-muted); }
-        .footer a { color: var(--text-secondary); text-decoration: none; }
-
-        @media (max-width: 480px) {
-            .card { padding: 32px 24px; }
-            .name { font-size: 18px; letter-spacing: 1px; }
-            .tagline { font-size: 11px; letter-spacing: 2px; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Noé Ceballos — NevkaR Tow Service</title>
+<meta name="description" content="Noé Ceballos, NevkaR: flatbed towing, roadside help and cash for junk cars on the Missouri side of Kansas City. 24 hours a day, Sunday to Friday.">
+<link rel="canonical" href="https://cards.sharkitectdigital.com/nevkar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NevkaR Tow Service">
+<meta property="og:title" content="NevkaR Tow Service · Noé Ceballos">
+<meta property="og:description" content="One call and we roll. Request a tow from your phone, 24 hours a day, Sunday to Friday.">
+<meta property="og:url" content="https://cards.sharkitectdigital.com/nevkar/">
+<meta property="og:image" content="https://cards.sharkitectdigital.com/nevkar/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NevkaR Tow Service logo on a night road">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="My Card">
+<meta name="application-name" content="My Card">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#111723">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#111723;--band:#172030;--card:#1a2231;--line:rgba(255,255,255,.09);--txt:#eef2f7;--mut:#a9b4c2;
+        --or:#f36a1b;--or2:#ffb03a;--ink:#160b03;--bl:#2f9fd8;--bl2:#7ecff0}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%;background:var(--bg)}
+  body{min-height:100vh;min-height:100dvh;overflow-x:hidden;font:400 16px/1.45 'General Sans',-apple-system,system-ui,sans-serif;color:var(--txt);background:var(--bg)}
+  .card{width:100%;max-width:460px;margin:0 auto;position:relative;overflow:hidden;background:var(--bg)}
+  .guest .card,.owner .card{padding-bottom:84px}
+  h1,h2,.qt,.lab-d{font-family:'Clash Display','General Sans',sans-serif;font-weight:600;letter-spacing:-.2px;line-height:1.08}
+  a{color:inherit}
+  .ico{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+  /* hero: a night road with a light bar behind the badge */
+  .hero{position:relative;height:clamp(330px,92vw,400px);overflow:hidden;background:#0a0e16}
+  .sky{position:absolute;inset:0;background:radial-gradient(130% 75% at 50% 78%,#22324d 0%,#141d2d 42%,#0a0e16 78%)}
+  .sky::after{content:"";position:absolute;inset:0;opacity:.7;background-image:
+    radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 9%,#cfe 50%,transparent 51%),
+    radial-gradient(1px 1px at 47% 22%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 66% 12%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 83% 25%,#dff 50%,transparent 51%),radial-gradient(1px 1px at 92% 8%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 6% 34%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 74% 36%,#fff 50%,transparent 51%)}
+  .city{position:absolute;left:0;right:0;bottom:31%;width:100%;height:24%}
+  .road{position:absolute;left:0;right:0;bottom:0;height:33%;perspective:240px;perspective-origin:50% 0;overflow:hidden}
+  .plane{position:absolute;left:-60%;right:-60%;bottom:0;height:420%;transform-origin:50% 100%;transform:rotateX(78deg);
+    background:linear-gradient(180deg,#0b0f17 0%,#1a2130 60%,#202a3b 100%);
+    box-shadow:inset 0 0 0 0 transparent}
+  .plane::before,.plane::after{content:"";position:absolute;top:0;bottom:0;width:6px;background:rgba(255,176,58,.55)}
+  .plane::before{left:37%}.plane::after{right:37%}
+  .lane{position:absolute;left:50%;top:0;bottom:0;width:8px;margin-left:-4px;
+    background:repeating-linear-gradient(180deg,rgba(255,226,170,.9) 0 70px,transparent 70px 160px)}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(17,23,35,0),#111723)}
+  .beacon{position:absolute;top:30%;width:62%;height:44%;border-radius:50%;filter:blur(34px);opacity:.42}
+  .b-or{left:-6%;background:radial-gradient(circle,#f36a1b 0%,rgba(243,106,27,0) 70%)}
+  .b-bl{right:-6%;background:radial-gradient(circle,#2f9fd8 0%,rgba(47,159,216,0) 70%)}
+  .badge{position:absolute;left:50%;top:50%;width:min(80vw,340px);height:auto;transform:translate(-50%,-56%);z-index:3;
+    filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+  .topbar{position:absolute;left:14px;right:14px;top:max(14px,env(safe-area-inset-top));z-index:6;display:flex;justify-content:space-between;align-items:center}
+  .lang{display:flex;gap:3px;padding:3px;border-radius:999px;background:rgba(10,14,22,.72);border:1px solid var(--line);backdrop-filter:blur(8px)}
+  .lang button{border:0;background:none;font:600 12px 'General Sans',sans-serif;letter-spacing:1px;padding:7px 14px;border-radius:999px;cursor:pointer;color:var(--mut);min-height:44px;min-width:48px}
+  .lang button.on{background:var(--txt);color:var(--bg)}
+  .share-btn{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(10,14,22,.72);
+    border:1px solid var(--line);cursor:pointer;padding:0;backdrop-filter:blur(8px)}
+  .share-btn svg{width:19px;height:19px;fill:#fff}
+  /* who */
+  .who{position:relative;z-index:4;text-align:center;padding:6px 22px 0;margin-top:-8px}
+  .ask{font-family:'Clash Display',sans-serif;font-weight:500;font-size:21px;color:var(--or2);margin-top:10px;line-height:1.2}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--bl2)}
+  .who h1{font-size:clamp(30px,9vw,40px);margin-top:8px;background:linear-gradient(100deg,#fff 30%,#ffd9b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .name{margin-top:8px;color:var(--mut);font-size:15px;font-weight:500}
+  .name .dot{color:var(--or)}
+  main.card > section,.actions{margin-left:18px;margin-right:18px}
+  .main-act{margin:22px 18px 0}
+  /* buttons */
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;width:100%;min-height:56px;border-radius:16px;
+    font:600 17px 'General Sans',sans-serif;text-decoration:none;color:var(--txt)}
+  .btn-main{background:linear-gradient(100deg,var(--or),var(--or2));color:var(--ink);box-shadow:0 12px 30px rgba(243,106,27,.32)}
+  .btn-main .ico{stroke-width:2}
+  .req{min-height:74px;border-radius:20px;justify-content:flex-start;padding:0 20px;gap:14px}
+  .req > .ico{width:30px;height:30px}
+  .req-txt{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+  .req-txt b{font:600 21px 'Clash Display','General Sans',sans-serif}
+  .req-txt small{font-size:13.5px;font-weight:500;opacity:.8}
+  .btn-dark{background:var(--card);border:1px solid var(--line)}
+  .btn-line{background:transparent;border:1.5px solid rgba(126,207,240,.45);color:var(--bl2);font-size:16px}
+  .btn-gps{background:rgba(47,159,216,.14);border:1.5px solid rgba(126,207,240,.5);color:var(--bl2);min-height:52px}
+  .btn[disabled]{opacity:.6;cursor:default}
+  /* tiles */
+  .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .tile{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-decoration:none;min-height:104px}
+  .tile .ib{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(47,159,216,.16);color:var(--bl2)}
+  .t-call .ib{background:rgba(243,106,27,.18);color:var(--or2)}
+  .lab{font-size:12px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
+  .nw{white-space:nowrap}
+  .val{font-size:16px;font-weight:600;word-break:break-word}
+  .svc{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 18px 0}
+  .svc li{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;background:var(--band);border:1px solid var(--line);
+    border-radius:14px;padding:12px 6px;font-size:13px;font-weight:600;line-height:1.25}
+  .svc .ico{width:26px;height:26px;color:var(--or2)}
+  .list{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2px 14px}
+  .list .row{display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 0;text-decoration:none}
+  .list .row + .row{border-top:1px solid var(--line)}
+  .list .ib{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.06);color:var(--bl2)}
+  .list .txt{min-width:0;flex:1;display:flex;flex-direction:column}
+  .list .row > .ico{color:var(--or2)}
+  .sub{font-size:13.5px;color:var(--mut);margin-top:3px}
+  .sub-a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--bl2);font-weight:600}
+  .actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .qr-link{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px auto 0;background:none;border:0;padding:10px 18px;
+    font:600 14px 'General Sans',sans-serif;color:var(--mut);cursor:pointer;min-height:44px}
+  .foot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;font-size:12.5px;color:var(--mut);padding:26px 20px 30px}
+  .foot a{color:var(--bl2);font-weight:600}
+  .foot .priv{display:inline-flex;align-items:center;min-height:44px;padding:0 12px}
+  /* bottom bar: the phone is one tap away (brand rule 4) */
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(17,23,35,.92);border-top:1px solid var(--line);backdrop-filter:blur(12px);max-width:460px;margin:0 auto}
+  .bar a,.bar button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;border:0;
+    font:600 16px 'General Sans',sans-serif;text-decoration:none;cursor:pointer}
+  .bar{transition:transform .3s ease}
+  .bar.away{transform:translateY(110%)}
+  .bar-call{background:var(--card);color:var(--txt);border:1px solid var(--line)!important;flex:.8!important}
+  .bar-req{background:linear-gradient(100deg,var(--or),var(--or2));color:var(--ink)}
+  :focus-visible{outline:3px solid var(--bl2);outline-offset:3px}
+  /* overlays */
+  .ov,.sheet{position:fixed;inset:0;display:none;z-index:40;background:rgba(5,8,14,.72)}
+  .ov{align-items:center;justify-content:center;padding:24px}
+  .ov.on{display:flex}
+  .qb{background:var(--band);border:1px solid var(--line);border-radius:24px;padding:24px;text-align:center;max-width:340px;width:100%}
+  .qt{font-size:21px;margin-bottom:14px}
+  .qf{background:#fff;border-radius:16px;padding:10px}
+  .qf img{width:100%;height:auto;display:block}
+  .qs{font-size:14px;margin-top:12px;color:var(--mut)}
+  .cl{margin-top:16px;background:none;border:1.5px solid rgba(255,255,255,.3);color:var(--txt);border-radius:999px;padding:11px 30px;
+    font:600 14px 'General Sans',sans-serif;cursor:pointer;min-height:44px}
+  .cl.wide{width:100%}
+  .sheet{align-items:flex-end;justify-content:center}
+  .sheet.on{display:flex}
+  .sh{background:var(--band);border:1px solid var(--line);border-bottom:0;width:100%;max-width:460px;max-height:94dvh;overflow:auto;
+    border-radius:24px 24px 0 0;padding:18px 18px calc(26px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+  .sh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-18px;z-index:3;margin:-18px -18px 0;padding:18px 18px 10px;background:var(--band)}
+  .sh h2{font-size:25px}
+  .sh-r{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  .sh-call{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;background:var(--card);
+    border:1px solid var(--line);color:var(--txt);font-weight:600;font-size:15px;text-decoration:none}
+  .sh-call svg{width:18px;height:18px}
+  .x{border:0;background:var(--card);width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;cursor:pointer;color:var(--txt);flex:0 0 auto}
+  .sh-sub{margin:6px 0 4px;color:var(--mut);font-size:14.5px}
+  .grp{border:0;margin-top:16px}
+  .grp legend{font:600 15px 'Clash Display','General Sans',sans-serif;letter-spacing:.2px;margin-bottom:8px}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .seg label,.pill,.state label,.checks label{cursor:pointer}
+  .seg label{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:6px;border-radius:12px;
+    background:var(--card);border:1.5px solid var(--line);font-size:13.5px;font-weight:600;line-height:1.2}
+  .seg input,.pill input{position:absolute;opacity:0;pointer-events:none}
+  .seg label:has(input:checked){border-color:var(--or);background:rgba(243,106,27,.14);color:#fff}
+  .seg label:has(input[value=now]:checked){background:rgba(243,106,27,.26)}
+  .fld{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-top:10px}
+  .fld input{display:block;width:100%;margin-top:6px;font:500 16px 'General Sans',sans-serif;color:var(--txt);background:#0f1520;
+    border:1.5px solid rgba(255,255,255,.16);border-radius:12px;padding:12px;min-height:50px;color-scheme:dark}
+  .fld input:focus{outline:3px solid rgba(126,207,240,.35);border-color:var(--bl2)}
+  .fld input::placeholder{color:#64707f}
+  .fld-note{display:block;font-size:12.5px;color:var(--mut);margin-top:6px}
+  .gps-msg{font-size:13.5px;color:var(--bl2);margin-top:8px;min-height:0}
+  .gps-msg:empty{display:none}
+  .gps-msg.err{color:#ffb3a1}
+  .state{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mut)}
+  .state label{display:flex;align-items:center;gap:6px;color:var(--txt);font-weight:600;min-height:40px}
+  .state input,.checks input{width:20px;height:20px;accent-color:var(--or)}
+  .pills{display:flex;flex-wrap:wrap;gap:7px}
+  .pill{position:relative;display:flex;align-items:center;min-height:42px;padding:8px 13px;border-radius:999px;background:var(--card);
+    border:1.5px solid var(--line);font-size:14px;font-weight:600}
+  .pill:has(input:checked){border-color:var(--or);background:rgba(243,106,27,.14)}
+  .pill:has(input:focus-visible),.seg label:has(input:focus-visible){outline:3px solid var(--bl2);outline-offset:2px}
+  .checks{display:flex;gap:18px;margin-top:10px}
+  .checks label{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;min-height:40px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .sh form > .btn{margin-top:20px}
+  .fine{font-size:12.5px;color:var(--mut);margin-top:12px}
+  .fine a{color:var(--bl2);font-weight:600}
+  .handoff{margin-top:12px;background:rgba(47,159,216,.12);border:1px solid rgba(126,207,240,.4);border-radius:16px;padding:14px}
+  .handoff b{display:block;font:600 18px 'Clash Display','General Sans',sans-serif}
+  .handoff p{color:var(--mut);font-size:14.5px;margin:4px 0 12px}
+  .ho-note{display:block;font-size:12.5px;color:var(--mut);margin-top:10px}
+  .done{text-align:center;padding:26px 6px 10px}
+  .done .ok{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:rgba(243,106,27,.18);color:var(--or2)}
+  .done .ok .ico{width:34px;height:34px;stroke-width:2.4}
+  .done h3{font:600 24px 'Clash Display','General Sans',sans-serif}
+  .done p{color:var(--mut);margin-top:8px}
+  .done .btn{margin-top:18px}
+  .steps{margin:14px 0 0 22px;font-size:16px;line-height:1.5}
+  .steps li{margin-top:10px;padding-left:4px}
+  .kbd{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--card);vertical-align:-7px}
+  .kbd svg{width:16px;height:16px;fill:var(--bl2)}
+  .steps-android,.steps-inapp{display:none}
+  .is-android .steps-ios{display:none}
+  .is-android .steps-android{display:block}
+  .is-inapp .steps-ios,.is-inapp .steps-android{display:none}
+  .is-inapp .steps-inapp{display:block;margin-top:14px;font-size:15.5px}
+  #oneTap{margin-top:14px}
+  .has-prompt .steps{display:none}
+  .toast{position:fixed;left:50%;bottom:96px;z-index:60;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:var(--txt);color:var(--bg);
+    border-radius:999px;padding:10px 20px;font-size:14px;font-weight:600;transition:opacity .25s ease,transform .25s ease;max-width:90vw}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:no-preference){
+    @keyframes drive{to{background-position:0 160px}}
+    @keyframes pulseO{0%,100%{opacity:.5}50%{opacity:.16}}
+    @keyframes pulseB{0%,100%{opacity:.16}50%{opacity:.5}}
+    @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    @keyframes arrive{from{opacity:0;transform:translate(-50%,-50%) scale(.94)}to{opacity:1;transform:translate(-50%,-56%)}}
+    .lane{animation:drive .9s linear infinite}
+    .b-or{animation:pulseO 2.4s ease-in-out infinite}
+    .b-bl{animation:pulseB 2.4s ease-in-out infinite}
+    .badge{animation:arrive .9s cubic-bezier(.16,1,.3,1) .1s both}
+    .who,.main-act,.quick,.svc{animation:rise .6s cubic-bezier(.16,1,.3,1) both}
+    .who{animation-delay:.25s}.main-act{animation-delay:.33s}.quick{animation-delay:.4s}.svc{animation-delay:.47s}
+    .sheet.on .sh{animation:rise .35s cubic-bezier(.16,1,.3,1) both}
+  }
+</style>
 </head>
-<body>
-    <div class="card">
-        <div class="logo">
-            <img src="logo.png" alt="NevkaR">
-        </div>
-
-        <div class="name">No&eacute; Ceballos</div>
-        <div class="company">NevkaR</div>
-
-        <div class="divider">
-            <svg class="flag" viewBox="0 0 24 24" aria-hidden="true">
-                <defs>
-                    <pattern id="checker" width="7.5" height="6.5" patternUnits="userSpaceOnUse">
-                        <rect width="3.75" height="3.25" fill="#F5F5F5"/>
-                        <rect x="3.75" width="3.75" height="3.25" fill="#161616"/>
-                        <rect y="3.25" width="3.75" height="3.25" fill="#161616"/>
-                        <rect x="3.75" y="3.25" width="3.75" height="3.25" fill="#F5F5F5"/>
-                    </pattern>
-                </defs>
-                <rect x="3" y="2" width="1.6" height="20" rx="0.8" fill="#B9C0C9"/>
-                <rect x="4.6" y="3" width="15" height="10" fill="url(#checker)" stroke="#000" stroke-opacity="0.35" stroke-width="0.4"/>
-            </svg>
-        </div>
-
-        <div class="tagline">One call and we roll.</div>
-
-        <div class="bio">
-            Flatbed&nbsp;Towing &bull; Roadside&nbsp;Help &bull; Cash&nbsp;for&nbsp;Junk&nbsp;Cars<br>
-            <span class="area">24&nbsp;hours a&nbsp;day, Sunday&nbsp;to&nbsp;Friday<br>Kansas&nbsp;City,&nbsp;MO &middot; Se&nbsp;Habla&nbsp;Espa&ntilde;ol</span>
-        </div>
-
-        <div class="contact-links">
-            <a href="tel:+18164694380" class="contact-link">
-                <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                <span>(816) 469-4380</span>
-            </a>
-            <a href="https://nevkarauto.com" target="_blank" rel="noopener" class="contact-link">
-                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm7.93 9h-3.02c-.11-1.86-.48-3.58-1.05-5.03A8.014 8.014 0 0 1 19.93 11zM12 4.04c.83 1.2 1.48 3.19 1.77 5.96h-3.54c.29-2.77.94-4.76 1.77-5.96zM4.26 14c-.16-.64-.26-1.31-.26-2s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.81 2h3.02c.11 1.86.48 3.58 1.05 5.03A7.987 7.987 0 0 1 5.07 16zm3.02-8H5.07a7.987 7.987 0 0 1 4.07-5.03C8.57 4.42 8.2 6.14 8.09 8zM12 19.96c-.83-1.2-1.48-3.19-1.77-5.96h3.54c-.29 2.77-.94 4.76-1.77 5.96zM10.23 12c-.09-.66-.15-1.32-.15-2s.06-1.34.15-2h3.54c.09.66.15 1.32.15 2s-.06 1.34-.15 2h-3.54zm4.32 6.97c.57-1.45.94-3.17 1.05-5.03h3.02a8.014 8.014 0 0 1-4.07 5.03zM15.6 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2H15.6z"/></svg>
-                <span>nevkarauto.com</span>
-            </a>
-        </div>
-
-        <button class="save-btn" onclick="toggleQR()">
-            <svg viewBox="0 0 24 24"><path d="M3 11h8V3H3v8zm2-6h4v4H5V5zm8-2v8h8V3h-8zm6 6h-4V5h4v4zM3 21h8v-8H3v8zm2-6h4v4H5v-4zm13-2h-2v3h-3v2h3v3h2v-3h3v-2h-3v-3zm-3 8v-2h-2v2h2zm4 0v-2h-2v2h2z"/></svg>
-            Save My Contact
-        </button>
-
-        <div class="footer">Digital card by <a href="https://www.sharkitectdigital.com/digital-business-card?from=card" target="_blank" rel="noopener">Sharkitect</a></div>
+<body class="owner">
+<main class="card">
+  <header class="hero">
+    <div class="sky" aria-hidden="true"></div>
+    <svg class="city" viewBox="0 0 430 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 90V62h18V50h14v12h10V38h9v-8h6v8h9v52zM70 90V56h16V44h12v46zM98 90V30h7V18h4v12h7v60zM116 90V52h20v38zM136 90V40h12v-9h10v9h12v50zM170 90V58h16v32zM186 90V24h6V12h3v12h6v66zM201 90V48h18v42zM219 90V34h14v56zM233 90V54h22v36zM255 90V42h10V30h8v12h10v48zM283 90V60h14v30zM297 90V36h18v54zM315 90V50h12V40h10v50zM337 90V28h6v-8h4v8h6v62zM353 90V56h20v34zM373 90V44h14v46zM387 90V58h16v32zM403 90V40h12v50zM415 90V54h15v36z" fill="#0b111b"/>
+      <g fill="#ffb03a" opacity=".55"><rect x="101" y="40" width="2" height="2"/><rect x="108" y="52" width="2" height="2"/><rect x="190" y="30" width="2" height="2"/><rect x="190" y="44" width="2" height="2"/><rect x="223" y="44" width="2" height="2"/><rect x="262" y="52" width="2" height="2"/><rect x="301" y="46" width="2" height="2"/><rect x="341" y="38" width="2" height="2"/><rect x="141" y="50" width="2" height="2"/><rect x="40" y="48" width="2" height="2"/></g>
+      <g fill="#7ecff0" opacity=".4"><rect x="152" y="58" width="2" height="2"/><rect x="306" y="62" width="2" height="2"/><rect x="58" y="44" width="2" height="2"/><rect x="378" y="54" width="2" height="2"/></g>
+    </svg>
+    <div class="road" aria-hidden="true"><div class="plane"><div class="lane"></div></div></div>
+    <div class="beacon b-or" aria-hidden="true"></div><div class="beacon b-bl" aria-hidden="true"></div>
+    <div class="topbar">
+      <div class="lang"><button id="lang-en" class="on" type="button" onclick="setLang('en')">EN</button><button id="lang-es" type="button" onclick="setLang('es')">ES</button></div>
+      <button class="share-btn" type="button" onclick="shareCard()" aria-label="Share this card" title="Share this card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="shareGlyph" d="M16 5l-1.42 1.42-1.59-1.59V16h-1.98V4.83L9.42 6.42 8 5l4-4 4 4zm4 5v11c0 1.1-.9 2-2 2H6c-1.11 0-2-.9-2-2V10c0-1.11.89-2 2-2h3v2H6v11h12V10h-3V8h3c1.1 0 2 .89 2 2z"/></svg></button>
     </div>
-
-    <div class="qr-overlay" id="qrOverlay" onclick="toggleQR()">
-        <div class="qr-modal" onclick="event.stopPropagation()">
-            <h3>SCAN TO SAVE</h3>
-            <p>Point your camera at the code</p>
-            <div class="qr-frame">
-                <img src="qr-code.png" alt="Scan to save No&eacute; Ceballos's contact">
-            </div>
-            <button class="qr-close" onclick="toggleQR()">Close</button>
-        </div>
-    </div>
-
-    <script>
-        function toggleQR() {
-            document.getElementById('qrOverlay').classList.toggle('active');
-        }
-    </script>
+    <img class="badge" src="badge.webp" alt="NevkaR Tow Service" width="900" height="580">
+  </header>
+  <section class="who">
+    <div class="eyebrow" data-en="24/6 flatbed towing · Kansas City, Missouri" data-es="Grúa de plataforma 24/6 · Kansas City, Misuri">24/6 flatbed towing · Kansas City, Missouri</div>
+    <div class="ask" data-en="Stuck on the road?" data-es="¿Te quedas en el camino?">Stuck on the road?</div>
+    <h1 data-en="One call and we roll." data-es="Una llamada y salimos.">One call and we roll.</h1>
+    <div class="name">Noé Ceballos <span class="dot">&middot;</span> NevkaR</div>
+  </section>
+  <section class="quick">
+    <a class="tile t-call" href="tel:+18164694380"><span class="ib"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="lab" data-en="Call" data-es="Llamar">Call</span><span class="val"><span class="nw">(816) 469-4380</span></span></a>
+    <a class="tile" href="sms:+18164694380"><span class="ib"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg></span><span class="lab" data-en="Text" data-es="Texto">Text</span><span class="val" data-en="Send a text" data-es="Manda un texto">Send a text</span></a>
+  </section>
+  <ul class="svc">
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17V9.5h7.5l2.5 3.5H22v4h-1.7"/><path d="M9.5 9.5V6.5L4 4"/><path d="M15 17H8.6"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg><span data-en="Flatbed towing" data-es="Grúa de plataforma">Flatbed towing</span></li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.5-.5-2.4z"/></svg><span data-en="Roadside help" data-es="Ayuda en el camino">Roadside help</span></li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/></svg><span data-en="Cash for junk cars" data-es="Efectivo por chatarra">Cash for junk cars</span></li>
+  </ul>
+  <section class="list">
+    <div class="row"><span class="ib"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2.2"/></svg></span><span class="txt"><span class="lab" data-en="Hours" data-es="Horario">Hours</span><span class="val" data-en="24 hours a day, Sunday to Friday" data-es="Las 24 horas, de domingo a viernes">24 hours a day, Sunday to Friday</span>
+      <span class="sub" data-en="Saturday? Our partner Midtown Service:" data-es="¿Es sábado? Nuestro socio Midtown Service:">Saturday? Our partner Midtown Service:</span> <a class="sub-a" href="tel:+19137108929">(913) 710-8929</a></span></div>
+    <div class="row"><span class="ib"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><span class="txt"><span class="lab" data-en="Where we work" data-es="Dónde trabajamos">Where we work</span><span class="val" data-en="Kansas City, Missouri side · Se Habla Español" data-es="Lado de Misuri de Kansas City · Se Habla Español">Kansas City, Missouri side · Se Habla Español</span></span></div>
+    <a class="row" href="https://nevkarauto.com/" target="_blank" rel="noopener"><span class="ib"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.8 3.8 6 3.8 9.5s-1.2 6.7-3.8 9.5C9.4 18.7 8.2 15.5 8.2 12S9.4 5.3 12 2.5z"/></svg></span><span class="txt"><span class="lab" data-en="Website" data-es="Sitio web">Website</span><span class="val">nevkarauto.com</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </section>
+  <div class="actions"><button class="btn btn-main save-btn" type="button" onclick="toggleQR()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 19h2M19 14h2"/></svg><span data-en="Show my QR code" data-es="Mostrar mi código QR">Show my QR code</span></button></div>
+  <footer class="foot"><span>NevkaR &middot; 3818 S Denton Rd, Kansas City, MO 64133 &middot; USDOT 9895972</span><a class="priv" id="privLink" href="https://nevkarauto.com/privacy/" target="_blank" rel="noopener"><span data-en="Privacy" data-es="Privacidad">Privacy</span></a><span class="made" data-en="Digital card by &lt;a href=&quot;https://www.sharkitectdigital.com/digital-business-card?from=card&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Sharkitect&lt;/a&gt;" data-es="Tarjeta digital por &lt;a href=&quot;https://www.sharkitectdigital.com/tarjeta-digital?from=card&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Sharkitect&lt;/a&gt;">Digital card by <a href="https://www.sharkitectdigital.com/digital-business-card?from=card" target="_blank" rel="noopener">Sharkitect</a></span></footer>
+</main>
+<div class="ov" id="ov" onclick="if(event.target===this)toggleQR()">
+  <div class="qb" role="dialog" aria-modal="true" aria-labelledby="qrT">
+    <div class="qt" id="qrT" data-en="Scan to get the NevkaR app" data-es="Escanea para tener la app de NevkaR">Scan to get the NevkaR app</div>
+    <div class="qf"><img src="qr-app.png" alt="QR code for the NevkaR app" width="800" height="800"></div>
+    <div class="qs" data-en="Opens the app: request a tow, call, text or save the contact." data-es="Abre la app: pide una grúa, llama, manda texto o guarda el contacto.">Opens the app: request a tow, call, text or save the contact.</div>
+    <button class="cl" type="button" onclick="toggleQR()"><span data-en="Close" data-es="Cerrar">Close</span></button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+  var SHARE_URL = "https://cards.sharkitectdigital.com/nevkar/v/", SHARE_TITLE = "NevkaR Tow Service · Noé Ceballos";
+  var PRIV = { en: "https://nevkarauto.com/privacy/", es: "https://nevkarauto.com/es/privacidad/" };
+  var LANG = "en";
+  function toggleQR(){ document.getElementById("ov").classList.toggle("on"); }
+  function setLang(l){
+    LANG = l; document.documentElement.lang = l;
+    document.querySelectorAll("[data-en]").forEach(function(el){ el.innerHTML = el.getAttribute("data-" + l); });
+    document.getElementById("lang-en").classList.toggle("on", l === "en");
+    document.getElementById("lang-es").classList.toggle("on", l === "es");
+    ["privLink","privLink2"].forEach(function(id){ var a=document.getElementById(id); if(a) a.href = PRIV[l]; });
+    try { localStorage.setItem("nv-lang", l); } catch(e) {}
+    if (window.onLang) window.onLang();
+  }
+  (function(){ if(!/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)){ var g=document.getElementById("shareGlyph"); if(g) g.setAttribute("d", "M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"); } })();
+  function toast(m){ var t=document.getElementById("toast"); t.textContent=m; t.classList.add("show");
+    clearTimeout(window.__tt); window.__tt=setTimeout(function(){ t.classList.remove("show"); }, 2600); }
+  function copyLink(u){ var done=function(){ toast(LANG==="es" ? "Enlace copiado" : "Link copied"); };
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(u).then(done, function(){ toast(u); }); } else { toast(u); } }
+  function shareCard(){ var d={ title: SHARE_TITLE, url: SHARE_URL };
+    if(navigator.share && (!navigator.canShare || navigator.canShare(d))){ navigator.share(d).catch(function(e){ if(e && e.name!=="AbortError") copyLink(SHARE_URL); }); }
+    else { copyLink(SHARE_URL); } }
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ document.querySelectorAll(".ov.on,.sheet.on").forEach(function(o){ o.classList.remove("on"); }); document.body.style.overflow=""; } });
+  var saved = null; try { saved = localStorage.getItem("nv-lang"); } catch(e) {}
+  setLang(saved || (/^es\b/i.test(navigator.language || "") ? "es" : "en"));
+</script>
+<nav class="bar" aria-label="Quick actions">
+  <a class="bar-call" href="tel:+18164694380"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span data-en="Call" data-es="Llamar">Call</span></a>
+  <a class="bar-req" href="v/?request"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-en="Request a tow" data-es="Pedir una grúa">Request a tow</span></a>
+</nav>
 </body>
 </html>
